@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Industrial Safety & Lifting Certification ID Card Studio — 5 templates, QR verification, CR80/A4 print, JSON save/load.">
+  <title>Pro Industrial Safety ID Card Studio</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ================= LEFT CONTROL PANEL ================= -->
+  <aside class="control-panel">
+    <div class="panel-header">
+      <h2>⚙️ Pro ID Card Studio</h2>
+      <span class="auto-saved-badge">Auto-Saved</span>
+    </div>
+
+    <div class="section-divider">1. Template, Size &amp; Font</div>
+
+    <div class="control-group">
+      <label for="templateSelect">Template Style</label>
+      <select id="templateSelect">
+        <option value="tuvsud">TÜV SÜD (Blue / Black)</option>
+        <option value="uvgulf">UV GULF (Navy)</option>
+        <option value="inspectify">Inspectify (Mint Green)</option>
+        <option value="advanced">Advanced Inspection (Dark Navy)</option>
+        <option value="toveleeds">TOVELEEDS (Cyan Blue)</option>
+      </select>
+    </div>
+
+    <div class="two-col">
+      <div class="control-group">
+        <label for="cardSizeSelect">Card Size</label>
+        <select id="cardSizeSelect">
+          <option value="fhd">FHD (680px)</option>
+          <option value="fullhd">Full HD (960px)</option>
+          <option value="a4print">A4 Print (794px @96dpi)</option>
+          <option value="cr80">CR80 (85.6×54mm)</option>
+          <option value="custom">Custom px</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="pdfPageSelect">PDF Page Size</label>
+        <select id="pdfPageSelect">
+          <option value="A4">A4 Portrait</option>
+          <option value="A4 landscape">A4 Landscape</option>
+          <option value="Letter">Letter</option>
+          <option value="85.6mm 54mm">CR80 (85.6×54mm)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="control-group" id="customWidthWrap" style="display:none;">
+        <label for="customWidth">Custom Width (px)</label>
+        <input type="number" id="customWidth" value="680" min="240" max="1200">
+      </div>
+      <div class="control-group">
+        <label for="fontSelect">Font Family</label>
+        <select id="fontSelect">
+          <option value="Arial, Helvetica, sans-serif">Arial</option>
+          <option value="Roboto, Arial, sans-serif">Roboto</option>
+          <option value="Cairo, Arial, sans-serif">Cairo (Arabic/EN)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-divider">2. Card Information</div>
+
+    <div class="control-group">
+      <label for="orgName">Organization Name</label>
+      <input type="text" id="orgName" value="TÜV SÜD for Safety Engineering">
+    </div>
+
+    <div class="control-group">
+      <label for="subtitleLocation">Subtitle / Location</label>
+      <input type="text" id="subtitleLocation" value="Below Candidate Successfully Attended Mentioned Course">
+    </div>
+
+    <div class="control-group">
+      <label for="holderName">Holder Name</label>
+      <input type="text" id="holderName" value="ABDULRAHMAN ABDULLAH">
+    </div>
+
+    <div class="two-col">
+      <div class="control-group">
+        <label for="idNo">ID / Iqama No.</label>
+        <input type="text" id="idNo" value="1118067493">
+      </div>
+      <div class="control-group">
+        <label for="certNo">Employee / Cert No.</label>
+        <input type="text" id="certNo" value="CLED-26AK-931">
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="companyName">Company Name</label>
+      <input type="text" id="companyName" value="INDIVIDUAL">
+    </div>
+
+    <div class="control-group">
+      <label for="roleLevel">Role / Level / Category</label>
+      <input type="text" id="roleLevel" value="LIFTING SUPERVISOR">
+    </div>
+
+    <div class="control-group">
+      <label for="examinerLabel">Examiner Label</label>
+      <input type="text" id="examinerLabel" value="Examiner: Engr. Ziad">
+    </div>
+
+    <div class="section-divider">3. Validity &amp; QR Verification</div>
+
+    <div class="control-group">
+      <label for="validationUrl">Validation URL</label>
+      <input type="url" id="validationUrl" value="https://www.verify-tuvsud.me">
+    </div>
+
+    <div class="control-group">
+      <label for="qrValidText">QR Valid Text</label>
+      <input type="text" id="qrValidText" value="VALID • VERIFIED SAFETY CERTIFICATION">
+    </div>
+
+    <div class="two-col">
+      <div class="control-group">
+        <label for="issueDate">Issue Date (Auto Today)</label>
+        <input type="text" id="issueDate" readonly>
+      </div>
+      <div class="control-group">
+        <label for="expiryDate">Expiry Date (+1 Year)</label>
+        <input type="text" id="expiryDate" readonly>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="downloadQrBtn">⬇️ Download QR PNG</button>
+    </div>
+
+    <div class="section-divider">4. Images &amp; Signature</div>
+
+    <div class="two-col">
+      <div class="control-group">
+        <label>Org Logo (Optional Override)</label>
+        <label class="file-upload">📁 Upload Logo<input type="file" id="logoUpload" accept="image/*"></label>
+      </div>
+      <div class="control-group">
+        <label>Holder Photo</label>
+        <label class="file-upload">🖼️ Upload Photo<input type="file" id="photoUpload" accept="image/*"></label>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Official QR Image (Optional)</label>
+      <label class="file-upload">🔳 Upload QR Image<input type="file" id="qrUpload" accept="image/*"></label>
+    </div>
+
+    <div class="control-group">
+      <label>Signature Image (Optional)</label>
+      <label class="file-upload">✍️ Upload Signature<input type="file" id="sigUpload" accept="image/*"></label>
+    </div>
+
+    <div class="control-group">
+      <label>Signature Pad (Draw)</label>
+      <div class="sig-pad-wrap"><canvas id="sigPad"></canvas></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="undoSigBtn">↩ Undo</button>
+        <button type="button" class="btn btn-secondary" id="clearSigBtn">Clear Pad</button>
+      </div>
+    </div>
+
+    <div class="section-divider">5. Export, Persistence &amp; Reset</div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="printBtn">🖨️ Print / Save PDF</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="saveJsonBtn">💾 Save JSON</button>
+      <label class="btn btn-secondary" style="cursor:pointer;">
+        📂 Load JSON<input type="file" id="loadJsonInput" accept=".json" style="display:none;">
+      </label>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-danger" id="resetBtn">🗑️ Reset All</button>
+    </div>
+  </aside>
+
+  <!-- ================= RIGHT PREVIEW ================= -->
+  <main class="preview-area">
+    <div class="preview-toolbar">
+      <span id="activeTemplateLabel">Active: TÜV SÜD (Blue / Black)</span>
+      <span id="sizeBadge">Size: FHD (680px) | PDF: A4 Portrait</span>
+      <div class="zoom-slider-wrap">
+        <span>Zoom:</span>
+        <input type="range" id="zoomSlider" min="50" max="130" value="100">
+        <span id="zoomLabel">100%</span>
+      </div>
+    </div>
+
+    <div class="card-pair" id="cardPairContainer">
+      <div>
+        <div class="card-section-label">FRONT</div>
+        <div class="id-card theme-tuvsud" id="frontCard"></div>
+      </div>
+      <div>
+        <div class="card-section-label">BACK</div>
+        <div class="id-card theme-tuvsud" id="backCard"></div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
